@@ -1,0 +1,14 @@
+﻿@model Web_RM.ViewModels.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Erreur";
+}
+
+<h1 class="text-danger">Une erreur est survenue</h1>
+
+@if (Model?.ShowRequestId == true)
+{
+    <p>
+        <strong>Request ID :</strong> <code>@Model.RequestId</code>
+    </p>
+}

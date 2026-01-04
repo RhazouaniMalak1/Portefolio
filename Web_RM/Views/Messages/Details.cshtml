@@ -1,0 +1,42 @@
+﻿@model Web_RM.Models.Message
+@{
+    ViewData["Title"] = "Détails du message";
+}
+
+<div class="container mt-4">
+    <h1>Détails du message</h1>
+    <hr />
+
+    <div>
+        <dl class="row">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Nom)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Nom)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Contenu)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Contenu)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.DateEnvoi)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.DateEnvoi)
+            </dd>
+        </dl>
+    </div>
+    <div class="mt-3">
+        <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">Supprimer</a> |
+        <a asp-action="Index" class="btn btn-secondary ms-2">Retour à la liste</a>
+    </div>
+</div>

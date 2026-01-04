@@ -1,0 +1,32 @@
+﻿@model Web_RM.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Créer mon Portfolio";
+}
+
+<div class="container mt-5">
+    <h2 class="text-white">Compléter mon Profil</h2>
+    <hr class="bg-white" />
+
+    <form asp-action="MonProfil" method="post" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-6">
+                @* On cache les champs inutiles pour la modification *@
+                <input type="hidden" asp-for="Email" />
+                <input type="hidden" asp-for="Password" value="DUMMY_PWD" />
+                <input type="hidden" asp-for="ConfirmPassword" value="DUMMY_PWD" />
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Biographie</label>
+                    <textarea asp-for="Biographie" class="form-control" rows="5"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Photo de profil</label>
+                    <input asp-for="Photo" type="file" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-success">Enregistrer mon Portfolio</button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,53 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profil";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h3>@ViewData["Title"]</h3>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.CurrentImageUrl))
+        {
+            <div class="mb-3 text-center">
+                <img src="~/images/avatars/@Model.CurrentImageUrl" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" alt="Photo de profil">
+            </div>
+        }
+
+        <form id="profile-form" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
+                <label asp-for="Username" class="form-label"></label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Prenom" class="form-control" />
+                <label asp-for="Input.Prenom" class="form-label"></label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Nom" class="form-control" />
+                <label asp-for="Input.Nom" class="form-label"></label>
+            </div>
+
+            <!-- Autres champs comme TitreProfil, Biographie si vous les avez dans InputModel -->
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.NewProfilePicture" class="form-label"></label>
+                <input asp-for="Input.NewProfilePicture" class="form-control" />
+                <span asp-validation-for="Input.NewProfilePicture" class="text-danger"></span>
+            </div>
+
+            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Sauvegarder</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

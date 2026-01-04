@@ -1,0 +1,85 @@
+﻿@model Web_RM.ViewModels.ContactViewModel
+@{
+    ViewData["Title"] = "Contactez-moi";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">Contactez-moi</h1>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-controller="Home" asp-action="Contact" method="post">
+                        @Html.AntiForgeryToken() 
+
+                        <div class="mb-3">
+                            <label asp-for="Nom" class="form-label">Votre Nom :</label>
+                            <input asp-for="Nom" class="form-control" />
+                            <span asp-validation-for="Nom" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Votre Email :</label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Contenu" class="form-label">Votre Message :</label>
+                            <textarea asp-for="Contenu" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Contenu" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Envoyer le message</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="text-center">
+                        <h5 class="mb-3">Retrouvez-moi sur :</h5>
+                        @if (ViewData["LinkedIn"] != null)
+                        {
+                            <a href="@ViewData["LinkedIn"]" target="_blank" class="btn btn-outline-info me-2">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        }
+                        @if (ViewData["GitHub"] != null)
+                        {
+                            <a href="@ViewData["GitHub"]" target="_blank" class="btn btn-outline-dark">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        }
+                        @if (ViewData["LinkedIn"] == null && ViewData["GitHub"] == null)
+                        {
+                            <p>Liens sociaux non configurés pour l'instant.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

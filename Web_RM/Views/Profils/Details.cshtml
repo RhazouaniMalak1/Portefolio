@@ -1,0 +1,87 @@
+﻿@model Web_RM.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = $"Portfolio de {Model.Prenom} {Model.Nom}";
+}
+
+<div class="container mt-5">
+
+    <!-- Section d'en-tête du profil -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">@Model.Prenom @Model.Nom</h1>
+        <p class="lead text-muted">@Model.TitreProfil</p>
+        <p>Contact : <a href="mailto:@Model.Email">@Model.Email</a></p>
+    </div>
+
+    <!-- Section Biographie -->
+    @if (!string.IsNullOrEmpty(Model.Biographie))
+    {
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h3 class="mb-3">À propos de moi</h3>
+                <p>@Model.Biographie</p>
+            </div>
+        </div>
+        <hr class="my-5" />
+    }
+
+    
+    @if (Model.Competences.Any())
+    {
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h3 class="mb-3">Compétences</h3>
+                <div>
+                    @foreach (var competence in Model.Competences)
+                    {
+                        <span class="badge bg-primary fs-6 me-2 mb-2">@competence.Nom (Niveau @competence.Niveau/5)</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <hr class="my-5" />
+    }
+
+
+   
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h3 class="mb-4 text-center">Mes Projets</h3>
+            <div class="row">
+                @if (Model.Projets.Any())
+                {
+                    @foreach (var projet in Model.Projets)
+                    {
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                @if (!string.IsNullOrEmpty(projet.ImageUrl))
+                                {
+                                    <img src="@projet.ImageUrl" class="card-img-top" alt="Image pour @projet.Titre">
+                                }
+                                <div class="card-body">
+                                    <h5 class="card-title">@projet.Titre</h5>
+                                    <p class="card-text">@projet.Description</p>
+                                </div>
+                                @if (!string.IsNullOrEmpty(projet.Lien))
+                                {
+                                    <div class="card-footer bg-transparent border-0">
+                                        <a href="@projet.Lien" class="btn btn-secondary" target="_blank">Voir le projet</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-center text-muted">Cet utilisateur n'a pas encore ajouté de projets.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour à la liste des profils</a>
+    </div>
+
+</div>

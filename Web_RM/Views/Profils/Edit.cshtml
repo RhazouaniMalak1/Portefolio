@@ -1,0 +1,101 @@
+﻿@model Web_RM.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Modifier le Profil";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Champ ID (caché car non modifiable par l'utilisateur) -->
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="UserName" />
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="NormalizedUserName" />
+            <input type="hidden" asp-for="EmailConfirmed" />
+            <input type="hidden" asp-for="PasswordHash" />
+            <input type="hidden" asp-for="SecurityStamp" />
+            <input type="hidden" asp-for="ConcurrencyStamp" />
+            <input type="hidden" asp-for="PhoneNumberConfirmed" />
+            <input type="hidden" asp-for="TwoFactorEnabled" />
+            <input type="hidden" asp-for="LockoutEnd" />
+            <input type="hidden" asp-for="LockoutEnabled" />
+            <input type="hidden" asp-for="AccessFailedCount" />
+            <!-- Ces champs sont nécessaires car IdentityUser est le modèle complet -->
+            <!-- Champs que l'utilisateur doit pouvoir modifier -->
+
+            <div class="form-group mb-3">
+                <label asp-for="Nom" class="control-label"></label>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Prenom" class="control-label"></label>
+                <input asp-for="Prenom" class="form-control" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+
+            
+
+            <div class="form-group mb-3">
+                <label asp-for="Biographie" class="control-label"></label>
+                <textarea asp-for="Biographie" class="form-control"></textarea>
+                <span asp-validation-for="Biographie" class="text-danger"></span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="form-group mb-2">
+                    <label>Image Actuelle :</label><br />
+                    <img src="@Model.ImageUrl" alt="Image de Profil" style="max-width: 150px; height: auto;" class="mb-2" />
+                    <input type="hidden" asp-for="ImageUrl" /> @* Conserve l'ancien chemin si on ne télécharge pas de nouvelle image *@
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="ImageUrl" />
+            }
+
+            <!-- Champ pour téléverser un nouveau fichier -->
+            <div class="form-group mb-3">
+                <label asp-for="ImageUrl" class="control-label">Nouvelle Photo de profil (Télécharger)</label> @* NOTE: ImageFile n'existe pas dans ApplicationUser, mais on l'utilise ici pour l'input ! *@
+                <input asp-for="ImageUrl" type="file" class="form-control" accept="image/*" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                <small class="text-muted">Laissez vide pour conserver l'image actuelle.</small>
+            </div>
+
+            <!-- Champs Identity (Email, Phone, etc.) - Optionnel: les ajouter si vous voulez les éditer aussi -->
+            @* <div class="form-group mb-3">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" readonly />
+            </div> *@
+
+            @* <div class="form-group mb-3">
+            <label asp-for="PhoneNumber" class="control-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div> *@
+
+            @* Ajout du jeton Anti-Forgery Token *@
+            <div class="form-group">
+                <input type="submit" value="Enregistrer les modifications" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Details" asp-route-id="@Model.Id">Retour à la liste</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

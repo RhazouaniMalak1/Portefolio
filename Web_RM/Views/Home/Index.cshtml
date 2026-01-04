@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="container text-center mt-5">
+
+    <div class="jumbotron">
+        <h1 class="display-4">Bienvenue sur votre Plateforme de Portfolios !</h1>
+        <p class="lead">
+            Découvrez les projets et les compétences de notre communauté de talents,
+            ou créez votre propre portfolio pour partager vos réalisations.
+        </p>
+        <hr class="my-4">
+        <p>
+            Explorez les profils ou inscrivez-vous pour commencer.
+        </p>
+        <div class="mt-4">
+            <a class="btn btn-primary btn-lg" asp-controller="Profils" asp-action="Index" role="button">
+                Voir les Profils
+            </a>
+            <a asp-controller="Account" asp-action="MonProfil" class="btn btn-success">Créer mon Portfolio</a>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <h3>Découvrez</h3>
+            <p>Naviguez à travers des dizaines de portfolios et trouvez l'inspiration ou le talent que vous recherchez.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Créez</h3>
+            <p>Inscrivez-vous en quelques minutes et commencez à construire un portfolio professionnel qui vous ressemble.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Partagez</h3>
+            <p>Partagez facilement votre profil unique avec des recruteurs, des clients ou le monde entier.</p>
+        </div>
+    </div>
+
+</div>

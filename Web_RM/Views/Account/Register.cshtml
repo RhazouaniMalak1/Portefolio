@@ -1,0 +1,68 @@
+﻿@model RegisterViewModel
+@{
+    ViewData["Title"] = "S'inscrire";
+}
+
+<div class="container mt-5">
+    <h2 class="text-white">Créer un compte</h2>
+
+    <form asp-action="Register" method="post" enctype="multipart/form-data">
+        @* 1. AJOUT DU RÉSUMÉ DES ERREURS POUR VOIR CE QUI BLOQUE *@
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label class="text-white">Nom</label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Prénom</label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Email</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Mot de passe</label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                @* 2. AJOUT DU CHAMP DE CONFIRMATION (OBLIGATOIRE) *@
+                <div class="form-group mb-3">
+                    <label class="text-white">Confirmer le mot de passe</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Biographie</label>
+                    <textarea asp-for="Biographie" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Biographie" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="text-white">Photo de profil</label>
+                    <input asp-for="Photo" type="file" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-success">S'inscrire</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @* AJOUT DES SCRIPTS DE VALIDATION POUR ÉVITER LE RECHARGEMENT INUTILE *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
