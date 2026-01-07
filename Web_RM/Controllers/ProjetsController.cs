@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -32,7 +31,7 @@ namespace Web_RM.Controllers
             return View(projets);
         }
 
-        
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
@@ -108,7 +107,52 @@ namespace Web_RM.Controllers
             return View(projet);
         }
 
-     
+
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var userId = _userManager.GetUserId(User);
+
+            var projet = await _context.Projets
+                .FirstOrDefaultAsync(p => p.Id == id && p.ApplicationUserId == userId);
+
+            if (projet == null)
+            {
+                return NotFound();
+            }
+
+            return View(projet);
+        }
+
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var projet = await _context.Projets.FindAsync(id);
+
+            if (projet == null)
+            {
+                return NotFound(); 
+            }
+
+            if (projet.ApplicationUserId != userId)
+            {
+                return Forbid(); 
+            }
+
+            _context.Projets.Remove(projet);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+
 
     }
 }

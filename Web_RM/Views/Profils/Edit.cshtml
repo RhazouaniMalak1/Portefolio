@@ -12,7 +12,7 @@
         <form asp-action="Edit" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <!-- Champ ID (caché car non modifiable par l'utilisateur) -->
+            
             <input type="hidden" asp-for="Id" />
             <input type="hidden" asp-for="UserName" />
             <input type="hidden" asp-for="Email" />
@@ -26,8 +26,7 @@
             <input type="hidden" asp-for="LockoutEnd" />
             <input type="hidden" asp-for="LockoutEnabled" />
             <input type="hidden" asp-for="AccessFailedCount" />
-            <!-- Ces champs sont nécessaires car IdentityUser est le modèle complet -->
-            <!-- Champs que l'utilisateur doit pouvoir modifier -->
+           >
 
             <div class="form-group mb-3">
                 <label asp-for="Nom" class="control-label"></label>
@@ -54,7 +53,7 @@
                 <div class="form-group mb-2">
                     <label>Image Actuelle :</label><br />
                     <img src="@Model.ImageUrl" alt="Image de Profil" style="max-width: 150px; height: auto;" class="mb-2" />
-                    <input type="hidden" asp-for="ImageUrl" /> @* Conserve l'ancien chemin si on ne télécharge pas de nouvelle image *@
+                    <input type="hidden" asp-for="ImageUrl" /> 
                 </div>
             }
             else
@@ -62,7 +61,7 @@
                 <input type="hidden" asp-for="ImageUrl" />
             }
 
-            <!-- Champ pour téléverser un nouveau fichier -->
+            
             <div class="form-group mb-3">
                 <label asp-for="ImageUrl" class="control-label">Nouvelle Photo de profil (Télécharger)</label> @* NOTE: ImageFile n'existe pas dans ApplicationUser, mais on l'utilise ici pour l'input ! *@
                 <input asp-for="ImageUrl" type="file" class="form-control" accept="image/*" />
@@ -70,19 +69,6 @@
                 <small class="text-muted">Laissez vide pour conserver l'image actuelle.</small>
             </div>
 
-            <!-- Champs Identity (Email, Phone, etc.) - Optionnel: les ajouter si vous voulez les éditer aussi -->
-            @* <div class="form-group mb-3">
-            <label asp-for="Email" class="control-label"></label>
-            <input asp-for="Email" class="form-control" readonly />
-            </div> *@
-
-            @* <div class="form-group mb-3">
-            <label asp-for="PhoneNumber" class="control-label"></label>
-            <input asp-for="PhoneNumber" class="form-control" />
-            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-            </div> *@
-
-            @* Ajout du jeton Anti-Forgery Token *@
             <div class="form-group">
                 <input type="submit" value="Enregistrer les modifications" class="btn btn-primary" />
             </div>

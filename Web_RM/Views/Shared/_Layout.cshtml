@@ -27,6 +27,9 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Profils" asp-action="Index">Profils</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Entreprises" asp-action="Index">Entreprises</a>
+                        </li>
 
                         
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
@@ -37,6 +40,7 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Competences" asp-action="Index">Mes Compétences</a>
                             </li>
+                            
                         }
 
                     </ul>

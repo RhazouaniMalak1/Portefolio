@@ -1,0 +1,34 @@
+﻿@model List<Web_RM.Models.Entreprise>
+@using System.Linq 
+@{
+    ViewData["Title"] = "Liste des Entreprises";
+}
+
+<h1>Liste des Entreprises</h1>
+
+@if (Model != null && Model.Any()) 
+{
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom de l'Entreprise</th>
+                    <th>Secteur</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var entreprise in Model)
+            {
+                        <tr>
+                            <td>@entreprise.Id</td>
+                            <td>@entreprise.Nom</td>
+                            <td>@entreprise.Secteur</td>
+                        </tr>
+            }
+            </tbody>
+        </table>
+}
+else
+{
+        <p>Aucune entreprise trouvée.</p>
+}

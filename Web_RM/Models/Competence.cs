@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;//REQUIRED 
+﻿using System.ComponentModel.DataAnnotations;//REQUIRED 
 using System.ComponentModel.DataAnnotations.Schema;// faire les liens entre les tables avec [ForeignKey]
 
 namespace Web_RM.Models

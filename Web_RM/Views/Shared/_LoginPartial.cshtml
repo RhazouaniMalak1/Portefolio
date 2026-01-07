@@ -6,20 +6,20 @@
 <ul class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
-        <!-- SI L'UTILISATEUR EST CONNECTÉ -->
+        
         <li class="nav-item">
             <a class="nav-link text-white">Bonjour @User.Identity?.Name !</a>
         </li>
 
-        @* --- NOUVEAU LIEN AJOUTÉ ICI --- *@
+        
         <li class="nav-item">
-            <!-- Pointez vers l'action Edit du ProfilsController -->
+           
             <a class="nav-link text-white" asp-area="" asp-controller="Profils" asp-action="Edit">Modifier mon Profil</a>
         </li>
-        @* --------------------------------- *@
+       
 
         <li class="nav-item">
-            <!-- On utilise TON AccountController pour la déconnexion -->
+            
             <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
                 <button type="submit" class="nav-link btn btn-link text-white">Se déconnecter</button>
             </form>
@@ -27,9 +27,9 @@
     }
     else
     {
-        <!-- SI L'UTILISATEUR N'EST PAS CONNECTÉ -->
+       
         <li class="nav-item">
-            <!-- ON POINTE VERS TON CONTROLLER POUR AVOIR LA BIO ET LA PHOTO -->
+           
             <a class="nav-link text-white" asp-area="" asp-controller="Account" asp-action="Register">S'inscrire</a>
         </li>
         <li class="nav-item">

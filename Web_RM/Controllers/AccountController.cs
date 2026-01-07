@@ -88,9 +88,7 @@ namespace Web_RM.Controllers
             return View(model);
         }
 
-        // ==========================================
-        //  MODIFIER MON PORTFOLIO (MON PROFIL)
-        // ==========================================
+        
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> MonProfil()
@@ -135,9 +133,9 @@ namespace Web_RM.Controllers
                     user.ImageUrl = uniqueFileName;
                 }
 
-                // 2. Mise à jour des données (Nom et Prénom sont requis par la DB)
+                
                 user.Biographie = model.Biographie;
-                // On s'assure que Nom et Prenom ne sont pas vides si le formulaire ne les a pas envoyés
+                
                 if (!string.IsNullOrEmpty(model.Nom)) user.Nom = model.Nom;
                 if (!string.IsNullOrEmpty(model.Prenom)) user.Prenom = model.Prenom;
 
@@ -155,16 +153,14 @@ namespace Web_RM.Controllers
             }
             catch (Exception ex)
             {
-                // Si ça crash encore, ce message s'affichera sur ta page au lieu de couper Visual Studio
+                
                 ModelState.AddModelError("", "Erreur lors de l'enregistrement : " + ex.Message);
             }
 
             return View(model);
         }
 
-        // ==========================================
-        //  DÉCONNEXION (LOGOUT)
-        // ==========================================
+        
         [HttpPost]
         public async Task<IActionResult> Logout()
         {

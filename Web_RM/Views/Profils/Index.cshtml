@@ -11,14 +11,13 @@
         @foreach (var user in Model)
         {
             <div class="col-md-4 mb-4">
-                @* Ajout de classes pour le thème sombre : bg-dark text-white *@
                 <div class="card h-100 bg-dark text-white border-secondary shadow">
                     
-                    @* --- SECTION PHOTO --- *@
+                    
                     <div class="text-center pt-4">
                         @if (!string.IsNullOrEmpty(user.ImageUrl))
                         {
-                            @* On affiche l'image stockée dans wwwroot/images *@
+                          
                             <img src="~/images/@user.ImageUrl"
                                  class="rounded-circle" 
                                  style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #007bff;" 
@@ -26,10 +25,10 @@
                         }
                         else
                         {
-                            @* Image par défaut si l'utilisateur n'a pas mis de photo *@
+                           
                             <div class="rounded-circle bg-secondary d-inline-block" 
                                  style="width: 120px; height: 120px; line-height: 120px;">
-                                <i class="fas fa-user fa-3x"></i> @* Ou juste un texte si tu n'as pas FontAwesome *@
+                                <i class="fas fa-user fa-3x"></i> 
                                 <span style="font-size: 0.8rem">Pas de photo</span>
                             </div>
                         }
@@ -55,6 +54,7 @@
                         <a asp-action="Details" asp-controller="Profils" asp-route-id="@user.Id" class="btn btn-outline-primary w-75">
                             Voir le Profil
                         </a>
+                        
                     </div>
                 </div>
             </div>

@@ -45,9 +45,9 @@ namespace Web_RM.Controllers
 
             return View(utilisateur);
         }
-        // Action pour afficher le formulaire de modification (GET)
+       
         [HttpGet]
-        public async Task<IActionResult> Edit() // Pas besoin d'ID car on cible l'utilisateur connecté
+        public async Task<IActionResult> Edit() 
         {
             var utilisateur = await _userManager.GetUserAsync(User);
             if (utilisateur == null)
@@ -55,19 +55,18 @@ namespace Web_RM.Controllers
                 return NotFound("Impossible de charger l'utilisateur.");
             }
 
-            // Nous renvoyons l'objet utilisateur lui-même car il contient tous les champs que nous voulons éditer.
+           
             return View(utilisateur);
         }
 
-        // Action pour traiter la soumission du formulaire de modification (POST)
         [HttpPost]
-        [ValidateAntiForgeryToken] // Sécurité contre les attaques CSRF
+        [ValidateAntiForgeryToken] 
         public async Task<IActionResult> Edit(ApplicationUser model)
         {
-            // 1. Vérification de la sécurité
+           
             if (!ModelState.IsValid)
             {
-                // Si la validation du modèle côté client/serveur échoue, on retourne à la vue avec les erreurs.
+                
                 return View(model);
             }
 
@@ -77,25 +76,24 @@ namespace Web_RM.Controllers
                 return NotFound("Impossible de charger l'utilisateur.");
             }
 
-            // 2. Mise à jour des champs que l'utilisateur est autorisé à modifier
+           
             utilisateur.Nom = model.Nom;
             utilisateur.Prenom = model.Prenom;
             utilisateur.TitreProfil = model.TitreProfil;
             utilisateur.Biographie = model.Biographie;
-            utilisateur.ImageUrl = model.ImageUrl; // Attention: S'assurer que le champ ImageUrl est bien géré (lien, pas l'image elle-même)
+            utilisateur.ImageUrl = model.ImageUrl; 
 
-            // 3. Sauvegarde des changements dans la base de données
+           
             var result = await _userManager.UpdateAsync(utilisateur);
 
             if (result.Succeeded)
             {
-                // Mise à jour des claims si nécessaire (ici, on ne touche pas aux claims principaux comme Email/UserName)
-
-                // Redirection vers la page de profil ou une page de confirmation
+              
+                
                 return RedirectToAction(nameof(Details), new { id = utilisateur.Id });
             }
 
-            // Gestion des erreurs de la mise à jour d'Identity
+            
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(string.Empty, error.Description);
